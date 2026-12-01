@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Overview{% endblock %}
+{% block content %}
+<div class="intro"><p>A clear picture of your organisation's work. Add activities as they happen; your impact summary updates automatically.</p><a href="{{ url_for('report_csv') }}">↓ Export report (CSV)</a></div>
+<section class="stats">
+<div class="stat featured"><label>PEOPLE REACHED</label><strong>{{ "{:,}".format(stats["beneficiaries"]) }}</strong><small>Total beneficiaries recorded</small></div>
+<div class="stat"><label>VOLUNTEER HOURS</label><strong>{{ "%.1f"|format(stats["hours"]) }}</strong><small>Hours contributed</small></div>
+<div class="stat"><label>ACTIVITIES</label><strong>{{ stats["events"] }}</strong><small>Events and initiatives logged</small></div>
+<div class="stat"><label>VOLUNTEERS</label><strong>{{ volunteer_count }}</strong><small>People in your directory</small></div></section>
+<section class="columns"><article class="panel"><div class="panel-head"><div><label>LATEST UPDATES</label><h2>Recent activities</h2></div><a href="{{ url_for('activities') }}">View all →</a></div>
+{% if recent %}{% for x in recent %}<div class="activity"><b class="bubble">{{ x["category"][:1]|upper }}</b><div class="activity-name"><strong>{{ x["title"] }}</strong><small>{{ x["category"] }} · {{ x["activity_date"] }}</small></div><div class="reach"><b>{{ x["beneficiaries"] }}</b><small>reached</small></div></div>{% endfor %}
+{% else %}<div class="empty"><b>Your first impact story starts here.</b><p>Add an activity to see your organisation's work reflected on this dashboard.</p><a class="btn" href="{{ url_for('activities') }}">Add your first activity</a></div>{% endif %}</article>
+<article class="panel"><div class="panel-head"><div><label>WHERE WORK HAPPENS</label><h2>Impact by category</h2></div></div>
+{% if categories %}{% set total=stats["beneficiaries"] or 1 %}{% for x in categories %}<div class="bar-label"><span>{{ x["category"] }}</span><b>{{ x["beneficiaries"] }}</b></div><div class="track"><div class="fill" style="width:{{ (x['beneficiaries']/total*100)|round|int }}%"></div></div>{% endfor %}{% else %}<div class="empty"><p>Category insights appear once you log activities.</p></div>{% endif %}
+<div class="tip"><b>Good data tells a better story.</b><p>Record estimates honestly and avoid counting the same person multiple times where possible.</p></div></article></section>
+{% endblock %}

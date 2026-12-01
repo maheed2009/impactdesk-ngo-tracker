@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Volunteers{% endblock %}{% block heading %}Volunteer directory{% endblock %}
+{% block content %}<div class="intro"><p>Keep a simple directory of volunteers supporting your organisation. Collect only the details you actually need.</p></div>
+<section class="panel"><div class="panel-head"><div><label>NEW RECORD</label><h2>Add a volunteer</h2></div></div><form method="post" class="form">
+<label>Name<input name="name" required placeholder="Volunteer name"></label><label>Email (optional)<input type="email" name="email" placeholder="name@example.com"></label><label>Joined on<input type="date" name="joined_on" value="{{ today }}"></label>
+<div class="wide form-end"><small>Get permission before storing contact details.</small><button class="btn">Add volunteer ↗</button></div></form></section>
+<section class="panel"><div class="panel-head"><div><label>PEOPLE POWERING THE WORK</label><h2>Volunteers <em>{{ volunteers|length }}</em></h2></div></div>
+{% if volunteers %}<div class="scroll"><table><thead><tr><th>NAME</th><th>EMAIL</th><th>JOINED</th><th></th></tr></thead><tbody>{% for p in volunteers %}<tr><td><b>{{ p["name"] }}</b></td><td>{{ p["email"] or "—" }}</td><td>{{ p["joined_on"] }}</td><td><form method="post" action="{{ url_for('delete_volunteer',person_id=p['id']) }}" onsubmit="return confirm('Delete this volunteer?')"><button class="del">×</button></form></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty"><p>No volunteers added yet.</p></div>{% endif %}</section>{% endblock %}

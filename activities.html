@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Activities{% endblock %}{% block heading %}Activities{% endblock %}
+{% block content %}<div class="intro"><p>Record programmes, events and outreach. These entries power your impact dashboard and downloadable report.</p><a href="{{ url_for('report_csv') }}">↓ Export report</a></div>
+<section class="panel"><div class="panel-head"><div><label>NEW RECORD</label><h2>Add an activity</h2></div></div>
+<form method="post" class="form">
+<label>Activity name<input name="title" required placeholder="e.g. Weekend learning session"></label>
+<label>Date<input type="date" name="activity_date" value="{{ today }}" required></label>
+<label>Category<select name="category" required><option value="">Choose category</option>{% for c in ["Education","Food support","Health awareness","Environment","Community support","Other"] %}<option>{{ c }}</option>{% endfor %}</select></label>
+<label>Volunteers involved<input type="number" name="volunteers_count" min="0" value="0"></label>
+<label>People reached<input type="number" name="beneficiaries" min="0" value="0"></label>
+<label>Volunteer hours<input type="number" name="volunteer_hours" min="0" step=".5" value="0"></label>
+<label class="wide">Notes<textarea name="notes" rows="2" placeholder="A short, factual summary"></textarea></label>
+<div class="wide form-end"><small>Only enter information your organisation is comfortable storing.</small><button class="btn">Save activity ↗</button></div></form></section>
+<section class="panel"><div class="panel-head"><div><label>ACTIVITY LOG</label><h2>All activities <em>{{ activities|length }}</em></h2></div></div>
+{% if activities %}<div class="scroll"><table><thead><tr><th>ACTIVITY</th><th>DATE</th><th>CATEGORY</th><th>PEOPLE REACHED</th><th>HOURS</th><th></th></tr></thead><tbody>{% for x in activities %}<tr><td><b>{{ x["title"] }}</b><small>{{ x["notes"] }}</small></td><td>{{ x["activity_date"] }}</td><td><span class="tag">{{ x["category"] }}</span></td><td>{{ x["beneficiaries"] }}</td><td>{{ "%.1f"|format(x["volunteer_hours"]) }}</td><td><form method="post" action="{{ url_for('delete_activity',item_id=x['id']) }}" onsubmit="return confirm('Delete this activity?')"><button class="del">×</button></form></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty"><p>No activities yet. Add your first record above.</p></div>{% endif %}</section>{% endblock %}
